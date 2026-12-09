@@ -1,0 +1,395 @@
+
+/* =========================================
+   STARFORGE
+   User Interface Style
+   ========================================= */
+
+/* ---------- 上部ステータスバー ---------- */
+
+#top-bar {
+    position: relative;
+
+    width: 100%;
+    height: var(--topbar-height);
+    min-height: var(--topbar-height);
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 0 18px;
+
+    background: #111e29;
+
+    border-bottom: 1px solid var(--border);
+
+    z-index: 20;
+}
+
+/* ---------- ロゴ ---------- */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--text-main);
+
+    font-size: 17px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.logo-icon {
+    color: var(--accent);
+
+    font-size: 23px;
+
+    text-shadow:
+        0 0 10px rgba(69, 214, 195, 0.6);
+}
+
+/* ---------- 惑星情報 ---------- */
+
+#planet-info {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 2px;
+
+    padding-left: 18px;
+
+    border-left: 1px solid var(--border);
+}
+
+.planet-name {
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.planet-type {
+    color: var(--text-sub);
+
+    font-size: 10px;
+}
+
+/* ---------- 資源表示 ---------- */
+
+#resource-display {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: auto;
+}
+
+.resource {
+    min-width: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 7px 10px;
+
+    background: #1b2c39;
+
+    border: 1px solid #304653;
+
+    border-radius: 6px;
+
+    color: var(--text-main);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.resource span:first-child {
+    color: var(--accent);
+
+    font-size: 14px;
+}
+
+/* ---------- メニューボタン ---------- */
+
+#menu-button {
+    padding: 8px 13px;
+
+    background: #203443;
+
+    border: 1px solid #3b5968;
+
+    border-radius: 6px;
+
+    color: var(--text-main);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transition: 0.15s;
+}
+
+#menu-button:hover {
+    background: #2c4858;
+
+    border-color: var(--accent);
+
+    color: var(--accent);
+}
+
+#menu-button:active {
+    transform: scale(0.96);
+}
+
+/* ---------- 下部メニューバー ---------- */
+
+#bottom-bar {
+    width: 100%;
+    height: var(--bottombar-height);
+    min-height: var(--bottombar-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 7px 12px;
+
+    background: #111e29;
+
+    border-top: 1px solid var(--border);
+
+    z-index: 20;
+}
+
+/* ---------- 下部メニューボタン ---------- */
+
+.bottom-button {
+    position: relative;
+
+    min-width: 105px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 13px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 6px;
+
+    color: var(--text-sub);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background 0.15s,
+        color 0.15s,
+        border-color 0.15s;
+}
+
+.bottom-button:hover {
+    background: #203443;
+
+    color: var(--text-main);
+}
+
+.bottom-button.active {
+    background: rgba(69, 214, 195, 0.12);
+
+    border-color: rgba(69, 214, 195, 0.35);
+
+    color: var(--accent);
+}
+
+.bottom-button.active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -8px;
+
+    left: 25%;
+    width: 50%;
+    height: 2px;
+
+    background: var(--accent);
+
+    box-shadow:
+        0 0 8px var(--accent);
+}
+
+.bottom-button:active {
+    transform: scale(0.96);
+}
+
+/* ---------- メニューアイコン ---------- */
+
+.bottom-button .icon {
+    font-size: 17px;
+}
+
+/* ---------- ツールチップ ---------- */
+
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+
+    bottom: calc(100% + 8px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 6px 9px;
+
+    background: #09121a;
+
+    border: 1px solid var(--border);
+
+    border-radius: 4px;
+
+    color: var(--text-main);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.15s;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* ---------- 数値変化の表示 ---------- */
+
+.resource-up {
+    color: var(--success) !important;
+}
+
+.resource-down {
+    color: var(--danger) !important;
+}
+
+/* ---------- 共通UIアニメーション ---------- */
+
+@keyframes ui-glow {
+    0% {
+        box-shadow: 0 0 3px rgba(69, 214, 195, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 12px rgba(69, 214, 195, 0.35);
+    }
+
+    100% {
+        box-shadow: 0 0 3px rgba(69, 214, 195, 0.1);
+    }
+}
+
+/* ---------- スマホ対応 ---------- */
+
+@media (max-width: 700px) {
+
+    #top-bar {
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .logo {
+        font-size: 12px;
+        letter-spacing: 1px;
+        gap: 4px;
+    }
+
+    .logo-icon {
+        font-size: 17px;
+    }
+
+    #planet-info {
+        padding-left: 8px;
+    }
+
+    .planet-name {
+        font-size: 10px;
+    }
+
+    .planet-type {
+        font-size: 8px;
+    }
+
+    #resource-display {
+        gap: 3px;
+    }
+
+    .resource {
+        min-width: 0;
+
+        gap: 3px;
+
+        padding: 6px 5px;
+
+        font-size: 10px;
+    }
+
+    .resource span:first-child {
+        font-size: 11px;
+    }
+
+    #menu-button {
+        padding: 7px 8px;
+        font-size: 9px;
+    }
+
+    #bottom-bar {
+        gap: 3px;
+        padding: 5px 4px;
+    }
+
+    .bottom-button {
+        flex: 1;
+        min-width: 0;
+
+        height: 42px;
+
+        padding: 0 3px;
+
+        font-size: 9px;
+    }
+
+}
