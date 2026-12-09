@@ -1,0 +1,234 @@
+
+/* =========================================
+   STARFORGE
+   Main Style Sheet
+   ========================================= */
+
+/* ---------- 基本設定 ---------- */
+
+:root {
+    --bg-main: #101923;
+    --bg-dark: #0a1119;
+    --bg-panel: #172532;
+    --bg-panel-light: #203443;
+
+    --accent: #45d6c3;
+    --accent-blue: #4ba7e8;
+    --accent-hover: #72f1dc;
+
+    --text-main: #e5f2f5;
+    --text-sub: #91aab5;
+
+    --border: #304653;
+    --danger: #ed6868;
+    --warning: #eab95c;
+    --success: #63d99a;
+
+    --topbar-height: 58px;
+    --bottombar-height: 64px;
+
+    --font-main:
+        "Noto Sans JP",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+}
+
+/* ---------- リセット ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: var(--bg-dark);
+    color: var(--text-main);
+
+    font-family: var(--font-main);
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------- ゲーム全体 ---------- */
+
+#game-container {
+    width: 100%;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--bg-main);
+}
+
+/* ---------- 共通パネル ---------- */
+
+.panel {
+    background: rgba(23, 37, 50, 0.96);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.panel-title {
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 12px;
+}
+
+/* ---------- 共通ボタン ---------- */
+
+.ui-button {
+    background: var(--bg-panel-light);
+
+    color: var(--text-main);
+
+    padding: 9px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        transform 0.15s;
+}
+
+.ui-button:hover {
+    background: #2c4858;
+    border-color: var(--accent);
+}
+
+.ui-button:active {
+    transform: scale(0.96);
+}
+
+.ui-button.primary {
+    background: #176d69;
+    border-color: var(--accent);
+}
+
+.ui-button.primary:hover {
+    background: #218c83;
+}
+
+/* ---------- スクロールバー ---------- */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #405966;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ---------- 選択・操作 ---------- */
+
+::selection {
+    background: rgba(69, 214, 195, 0.35);
+    color: white;
+}
+
+/* ---------- Canvas・ドット絵 ---------- */
+
+canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ---------- アニメーション ---------- */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.65;
+    }
+}
+
+.fade-in {
+    animation: fade-in 0.25s ease-out;
+}
+
+/* ---------- スマホ対応 ---------- */
+
+@media (max-width: 700px) {
+
+    :root {
+        --topbar-height: 52px;
+        --bottombar-height: 58px;
+    }
+
+    .panel-title {
+        font-size: 10px;
+    }
+
+    .ui-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+}
