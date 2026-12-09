@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101923">
+
+    <title>STARFORGE</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+
+<body>
+
+    <!-- ゲーム全体 -->
+    <div id="game-container">
+
+        <!-- 上部ステータスバー -->
+        <header id="top-bar">
+
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                STARFORGE
+            </div>
+
+            <div id="planet-info">
+                <span class="planet-name">TERA-01</span>
+                <span class="planet-type">草原惑星</span>
+            </div>
+
+            <div id="resource-display">
+                <div class="resource">
+                    <span>⚙</span>
+                    <span id="iron-count">0</span>
+                </div>
+
+                <div class="resource">
+                    <span>◈</span>
+                    <span id="copper-count">0</span>
+                </div>
+
+                <div class="resource">
+                    <span>◆</span>
+                    <span id="coal-count">0</span>
+                </div>
+            </div>
+
+            <button id="menu-button">
+                ☰ MENU
+            </button>
+
+        </header>
+
+
+        <!-- メインゲーム画面 -->
+        <main id="game-main">
+
+            <!-- 惑星描画Canvas -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- 左側情報パネル -->
+            <aside id="left-panel">
+
+                <div class="panel-title">
+                    PLANET DATA
+                </div>
+
+                <div class="planet-data">
+                    <div>惑星名</div>
+                    <strong>TERA-01</strong>
+                </div>
+
+                <div class="planet-data">
+                    <div>環境</div>
+                    <strong>温暖</strong>
+                </div>
+
+                <div class="planet-data">
+                    <div>地表</div>
+                    <strong>草原</strong>
+                </div>
+
+                <div class="planet-data">
+                    <div>危険度</div>
+                    <strong>低</strong>
+                </div>
+
+            </aside>
+
+
+            <!-- 右下操作ヒント -->
+            <div id="controls-hint">
+                <span>WASD / 矢印キー：移動</span>
+                <span>マウスホイール：ズーム</span>
+            </div>
+
+        </main>
+
+
+        <!-- 下部メニューバー -->
+        <footer id="bottom-bar">
+
+            <button class="bottom-button active">
+                🌍 惑星
+            </button>
+
+            <button class="bottom-button">
+                🏗 建築
+            </button>
+
+            <button class="bottom-button">
+                📦 アイテム
+            </button>
+
+            <button class="bottom-button">
+                🔬 研究
+            </button>
+
+            <button class="bottom-button">
+                🚀 宇宙
+            </button>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ゲーム本体 -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
